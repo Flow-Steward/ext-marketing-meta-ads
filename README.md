@@ -1,14 +1,17 @@
 # Meta Ads for Flow Steward
 
 Create paused website traffic campaigns, ad sets and single-image Facebook/Instagram feed ads
-through typed workflow actions. Extension ID: `flowsteward.meta-ads`, version `1.0.3`.
+through typed workflow actions. Extension ID: `flowsteward.meta-ads`, version `1.0.4`.
 Runtime: CPython 3.12, public extension SDK 0.4.0+, `extension_host_v2`, Meta API `v27.0`.
 
 ## Release status
 
-Version 1.0.3 adds a global **Support** page with links to this repository’s issue
-tracker, reporting guidance and diagnostics instructions. It retains the Pillow
-13.0.0 JPEG/PNG validation fix from 1.0.2.
+Version 1.0.4 makes the extension installable again: Flow Steward refused 1.0.3
+because `extension-descriptor.yaml` repeated the connection types without the OAuth
+provider they sign in with. The OAuth provider, connection types, callback and other
+runtime contracts are now declared once, in `extension.yaml`, which the descriptor lists
+as its extension artifact. Version 1.0.3 added the global **Support** page and 1.0.2
+the Pillow 13.0.0 JPEG/PNG validation fix; both are retained.
 Runtime requirements are pinned by version and SHA-256 in
 `extension.yaml`; both native Pillow wheels are committed for offline installation.
 The manual CI in `.github/workflows/ci.yml` prepares separate AMD64 and ARM64 ZIPs,
