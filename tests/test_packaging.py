@@ -78,7 +78,7 @@ def test_explicit_target_and_output_produce_only_one_compatible_archive(package_
     out = tmp_path / "output"
     result = package(package_source, out, "linux-amd64")
     assert result.returncode == 0, result.stderr
-    expected = out / "flowsteward.meta-ads-1.0.3-linux-amd64.zip"
+    expected = out / "flowsteward.meta-ads-1.0.4-linux-amd64.zip"
     assert expected.is_file(), result.stdout
     assert list(out.iterdir()) == [expected]
     with zipfile.ZipFile(expected) as archive:
@@ -126,3 +126,39 @@ def test_package_bytes_are_reproducible(package_source, tmp_path):
         result = package(package_source, out, "linux-amd64")
         assert result.returncode == 0, result.stderr
     assert next(first.glob("*.zip")).read_bytes() == next(second.glob("*.zip")).read_bytes()
+
+
+def test_runtime_contract_is_declared_once_in_the_manifest():
+    """Flow Steward checks the descriptor on its own, before joining it with the manifest.
+    1.0.3 repeated the connection types there without their OAuth provider and could not
+    be installed; a descriptor cannot declare the OAuth callback either."""
+    descriptor = yaml.safe_load((ROOT / "extension-descriptor.yaml").read_text())
+    manifest = yaml.safe_load((ROOT / "extension.yaml").read_text())
+    assert descriptor["runtime"] == {
+        "contract_version": "extension_host_v2",
+        "compatibility": {"platform_min": "1.9.0"},
+    }
+    assert not {"extension_contract_v2", "oauth_providers", "callbacks"} & descriptor.keys()
+    # Without a contract the descriptor needs an artifact: the extension itself.
+    assert descriptor["artifacts"] == {
+        "extensions": [
+            {"extension_id": manifest["extension_id"], "ref": "extension.yaml", "publish": True}
+        ]
+    }
+
+    contract = manifest["runtime"]["extension_contract_v2"]
+    for section in (
+        "connection_types",
+        "operation_manifest",
+        "step_ui_manifest",
+        "artifact_policies",
+    ):
+        assert (ROOT / contract[section]).is_file()
+    providers = {row["provider_id"]: row for row in contract["oauth_providers"]}
+    callbacks = {row["callback_id"] for row in manifest["callbacks"]}
+    types = yaml.safe_load((ROOT / contract["connection_types"]).read_text())
+    rows = types["connection_types"] if isinstance(types, dict) else types
+    for row in rows:
+        provider_id = row["auth"]["provider_id"]
+        assert provider_id in providers
+        assert providers[provider_id]["callback_id"] in callbacks
