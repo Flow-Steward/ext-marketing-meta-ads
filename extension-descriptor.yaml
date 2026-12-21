@@ -3,7 +3,7 @@ lifecycle:
   data_schema_version: 1
   data_migrations: []
 extension_id: "flowsteward.meta-ads"
-release_version: "1.0.3"
+release_version: "1.0.4"
 extension_type: "service_extension"
 identity:
   display_name: "Meta Ads"
@@ -38,8 +38,8 @@ runtime:
   contract_version: "extension_host_v2"
   compatibility:
     platform_min: "1.9.0"
-  extension_contract_v2:
-    connection_types: "contracts/connection_types.yaml"
-    operation_manifest: "contracts/operation_manifest.yaml"
-    step_ui_manifest: "contracts/step_ui_manifest.yaml"
-    artifact_policies: "contracts/artifact_policies.yaml"
+artifacts:
+  extensions:
+    - extension_id: "flowsteward.meta-ads"
+      ref: "extension.yaml"
+      publish: true

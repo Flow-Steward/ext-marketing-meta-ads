@@ -1,7 +1,7 @@
 {
   "extension_id": "flowsteward.meta-ads",
   "display_name": "Meta Ads",
-  "planned_version": "1.0.3",
+  "planned_version": "1.0.4",
   "readiness": "CI_PREPARATION",
   "include_in_core_0_9_18_release_batch": false,
   "source_sha": null,
@@ -39,9 +39,9 @@
   "ci_plan": [
     "Run source-scope extension-static and selected extension tests, including Support registration/content and bundle regression, through hosted fs-audit.",
     "Run tests/test_package_install.py against both exact native architecture archives, including global Support content and offline Pillow 13.0.0 JPEG/PNG acceptance.",
-    "Publish new immutable 1.0.3 through the guarded shared public CI publisher after exact main-source checks; ROOT owns catalog delivery."
+    "Publish new immutable 1.0.4 through the guarded shared public CI publisher after exact main-source checks; ROOT owns catalog delivery."
   ],
   "source_status": "Public source repository; exact source and ZIP hashes are bound by generated release-plan.json.",
   "ci_repository": "Flow-Steward/ext-marketing-meta-ads",
-  "publication": "Support-page 1.0.3 candidate; await exact main source CI and ROOT publication approval variables."
+  "publication": "Installable-descriptor 1.0.4 candidate; await exact main source CI and ROOT publication approval variables."
 }
