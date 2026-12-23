@@ -14,7 +14,7 @@ validation. No local publisher or visibility policy fork is maintained here.
 ci.yml stays workflow_dispatch/contents:read and never creates a Git tag or release.
 The `source` scope checks extension-static and the selected source tests,
 including global Support registration/content and packaging regressions, then
-accepts both native offline archives. The new immutable 1.0.4 release requires
+accepts both native offline archives. The new immutable 1.0.5 release requires
 this scope at its exact main SHA. The historical recovery/release-prep scopes
 retain their original exact baselines; they do not provide current source evidence
 and cannot satisfy the public publisher’s `check_scope == "source"` guards.
@@ -33,7 +33,7 @@ and META_ADS_RELEASE_APPROVED_CORE_SHA, matching the exact main/dispatch source 
 stable published Core v0.9.18 tag commit. They are set only for the frozen
 candidate after successful preparation. The release owner accepts host compatibility before recording that
 Core SHA; candidate CI remains pinned to the documented tested host. The release
-owner supplies the new immutable v1.0.4 tag at the approved source only after that GO,
+owner supplies the new immutable v1.0.5 tag at the approved source only after that GO,
 as required by the shared publisher. CI verifies it before uploading any ZIP;
 there is no local tag creation or repair path. Existing tags/assets are verified;
 conflicting or partial outcomes are not repaired or retried.
